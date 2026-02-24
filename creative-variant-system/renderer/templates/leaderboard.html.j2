@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: {{ canvas_width }}px;
+    height: {{ canvas_height }}px;
+    overflow: hidden;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: {{ flex_direction | default('row') }};
+    background-color: #ffffff;
+  }
+  .hero-panel {
+    position: relative;
+    width: {{ hero_panel_width_pct | default('100') }}%;
+    height: {{ hero_panel_height_pct | default('100') }}%;
+    overflow: hidden;
+    background-color: #f1f5f9; /* Fallback */
+    {% if hero_image_path %}
+    background-image: url('{{ hero_image_path }}');
+    background-size: {{ hero_bg_size | default('cover') }};
+    background-position: {{ hero_anchor }};
+    background-repeat: no-repeat;
+    {% endif %}
+  }
+  .info-panel {
+    width: {{ info_panel_width_pct | default('100') }}%;
+    height: {{ info_panel_height_pct | default('100') }}%;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    /* Optional: if there's a background element assigned it overrides this */
+    background-image: {% if bg_color_path %}url('{{ bg_color_path }}'){% else %}none{% endif %};
+    background-size: cover;
+    background-position: center;
+  }
+  .logo-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 16px 0 16px;
+  }
+  .logo-row img {
+    max-width: 120px;
+    height: auto;
+  }
+  .legal-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 16px 0 16px;
+  }
+  .legal-row img {
+    max-width: 80px;
+    height: auto;
+  }
+  .content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 20px;
+    gap: 8px;
+  }
+  .headline {
+    font-family: Georgia, serif;
+    font-size: {% if canvas_height > 300 %}24px{% else %}18px{% endif %};
+    font-weight: bold;
+    color: #1a1a1a;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .sub-headline {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #444;
+  }
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: #888;
+    margin: 4px 0;
+  }
+  .price-block {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+  .cta {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #000000;
+    padding: 8px 16px;
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 8px;
+    border-radius: 4px;
+  }
+  {% if debug_mode %}
+  .hero-panel { box-shadow: inset 0 0 0 4px #ef4444; position: relative; }
+  .hero-panel::before { content: "Slot: hero_image"; position: absolute; top:0; left:0; background: #ef4444; color: white; font-size:12px; font-weight:bold; padding:4px; z-index:99; white-space:nowrap; }
+  
+  .logo-row { box-shadow: inset 0 0 0 2px #3b82f6; position: relative; }
+  .logo-row::before { content: "Slot: logo"; position: absolute; top:0; left:0; background: #3b82f6; color: white; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
+  
+  .headline { outline: 2px dashed #eab308; position: relative; }
+  .headline::before { content: "Slot: headline"; position: absolute; top:-16px; left:0; background: #eab308; color: black; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
+  
+  .sub-headline { outline: 2px dashed #a855f7; position: relative; margin-top:16px;}
+  .sub-headline::before { content: "Slot: sub_headline"; position: absolute; top:-16px; left:0; background: #a855f7; color: white; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
+  
+  .price-block { outline: 2px dashed #f97316; position: relative; margin-top:16px;}
+  .price-block::before { content: "Slot: price_block"; position: absolute; top:-16px; left:0; background: #f97316; color: white; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
+  
+  .cta { outline: 2px dashed #22c55e; position: relative; margin-top:16px;}
+  .cta::before { content: "Slot: cta"; position: absolute; top:-16px; left:0; background: #22c55e; color: white; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
+  
+  .info-panel { position: relative; }
+  {% if bg_color_path %}
+  .info-panel::after { content: "Slot: bg_color"; position: absolute; bottom:0; left:0; background: #64748b; color: white; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
+  {% endif %}
+  {% endif %}
+</style>
+</head>
+<body>
+
+<div class="hero-panel">
+</div>
+
+<div class="info-panel">
+  <div class="logo-row">
+    {% if logo_path %}
+        <img src="{{ logo_path }}" />
+    {% endif %}
+  </div>
+  {% if legal_visible and legal_path %}
+  <div class="legal-row">
+    <img src="{{ legal_path }}" />
+  </div>
+  {% endif %}
+  
+  <div class="content-area">
+    {% if headline_text %}
+        <div class="headline">{{ headline_text }}</div>
+    {% endif %}
+    
+    {% if sub_headline_visible and sub_headline_text %}
+        <div class="sub-headline">{{ sub_headline_text }}</div>
+    {% endif %}
+    
+    {% if divider_visible %}
+        <div class="divider"></div>
+    {% endif %}
+    
+    {% if price_visible and price_text %}
+        <div class="price-block">{{ price_text }}</div>
+    {% endif %}
+    
+    {% if divider_visible %}
+        <div class="divider"></div>
+    {% endif %}
+    
+    {% if cta_text %}
+        <div class="cta">{{ cta_text }}</div>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

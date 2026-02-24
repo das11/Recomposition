@@ -1,0 +1,90 @@
+rules:
+  # Logo rules
+  - id: rule_logo
+    slot: logo
+    conditions:
+      - layer_type: [image, vector]  # Adjusted to match our PyMuPDF extract types
+      - OR:
+          name_contains: [logo, brand]
+          normalised_w_max: 0.35  # Logos typically aren't wider than 35% of the canvas
+          position_zone: [top-right, top-left, top-center, bottom-right, bottom-left, bottom-center]
+    confidence: 0.95
+
+  # Hero image
+  - id: rule_hero_image
+    slot: hero_image
+    conditions:
+      - layer_type: [image]
+      - normalised_w_min: 0.40   # Dominant presence horizontally
+      - normalised_h_min: 0.40   # Dominant presence vertically
+    confidence: 0.90
+
+  # Headlines
+  - id: rule_headline
+    slot: headline
+    conditions:
+      - layer_type: text
+      - is_large_text: true      # Extracted font_size > 30 
+      - text_char_count_max: 80  # Headlines shouldn't be too long
+    confidence: 0.88
+
+  # Pricing information
+  - id: rule_price_block
+    slot: price_block
+    conditions:
+      - layer_type: text
+      - contains_currency: true
+    confidence: 0.95
+
+  # Disclaimers / Regulatory text (RERA, etc.)
+  - id: rule_legal
+    slot: legal
+    conditions:
+      - layer_type: text
+      - OR:
+          contains_regulatory: true
+          contains_url: true
+          is_small_text: true    # Extracted font_size < 14
+      - position_zone: [bottom-strip, bottom-left, bottom-right, top-right, top-left]
+    confidence: 0.85
+
+  # Call to Action (CTA)
+  - id: rule_cta
+    slot: cta
+    conditions:
+      - layer_type: [text]
+      - name_contains: [cta, button, book, enquire, call, apply]
+      - OR:
+          text_char_count_max: 30
+          position_zone: [bottom-strip, bottom-center, mid-center]
+    confidence: 0.82
+
+  # Sub-headlines
+  - id: rule_sub_headline
+    slot: sub_headline
+    conditions:
+      - layer_type: text
+      - is_large_text: false
+      - is_small_text: false
+      - text_char_count_min: 20
+      - text_char_count_max: 120
+    confidence: 0.70
+
+  # Body copy / Paragraphs
+  - id: rule_body_copy
+    slot: body_copy
+    conditions:
+      - layer_type: text
+      - text_char_count_min: 60
+      - text_line_count_min: 2
+    confidence: 0.72
+
+  # Background solid colors or abstract shapes
+  - id: rule_bg_color
+    slot: bg_color
+    conditions:
+      - layer_type: [image, vector]
+      - normalised_w_min: 0.80
+      - normalised_h_min: 0.80
+      - hints_contains: dominant_element
+    confidence: 0.80

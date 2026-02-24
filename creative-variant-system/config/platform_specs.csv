@@ -1,0 +1,125 @@
+platform,type,width,height,max_size_kb
+Google Demand Gen,Standard,960,1200,200
+Google Demand Gen,Standard,1200,628,200
+Google Demand Gen,Standard,1200,1200,200
+Facebook Leads Ads,Standard,1080,1080,200
+Facebook Leads Ads,Standard,1080,1920,200
+Facebook Leads Ads,Standard,1200,628,200
+Google Search,Logo,1200,628,200
+Google Search,Logo,1080,1920,200
+Google Search,Logo,1200,1200,200
+Facebook CTW Ads,Standard,1080,1920,200
+Facebook CTW Ads,Standard,1080,1080,200
+Taboola,Native,250,250,200
+Taboola,Native,300,600,200
+Taboola,Native,600,500,200
+Taboola,Native,970,250,200
+Taboola,Native,1000,600,200
+Taboola,Native,1920,1080,200
+Taboola,Native,1200,674,200
+Google Display,Standard,300,250,200
+Google Display,Standard,336,280,100
+Google Display,Standard,728,90,100
+Google Display,Standard,970,90,100
+Google Display,Standard,970,250,100
+Google Display,Standard,160,600,100
+Google Display,Standard,980,120,100
+Truecaller,Standard,300,250,100
+Truecaller,Standard,320,140,100
+Truecaller,Native,320,50,100
+Truecaller,Standard,1200,627,100
+Truecaller,Logo,100,100,100
+MyGate,Standard,343,172,100
+MyGate,Standard,343,172,100
+LinkedIn,Standard,1200,628,100
+LinkedIn,Standard,1200,1200,100
+LinkedIn,Standard,1080,1080,100
+LinkedIn,Standard,1080,1920,100
+Business Standard,Standard,300,250,100
+Business Standard,Standard,320,50,100
+Business Standard,Standard,320,480,100
+Business Standard,Standard,300,250,100
+Business Standard,Standard,728,90,100
+Business Standard,Standard,300,600,100
+Business Standard,Standard,300,100,100
+Business Standard,Standard,970,250,100
+Business Standard,Standard,300,100,100
+Business Standard,Standard,1000,70,100
+TOI,Standard,300,250,40
+TOI,Standard,980,200,40
+TOI,Standard,1000,450,40
+TOI,Standard,1168,450,40
+TOI,Standard,300,250,40
+TOI,Standard,125,600,40
+TOI,Standard,320,50,40
+TOI,Standard,375,50,40
+TOI,Standard,414,50,40
+TOI,Standard,468,60,40
+TOI,Standard,728,90,40
+TOI,Standard,640,100,40
+TOI,Standard,828,100,40
+TOI,Standard,750,100,40
+TOI,Standard,480,75,40
+TOI,Standard,728,50,40
+TOI,Standard,468,50,40
+TOI,Standard,320,250,40
+TOI,Standard,320,100,40
+MGID,Standard,960,540,50
+MGID,Standard,900,600,50
+MGID,Standard,800,800,50
+Colombia,Standard,125,600,75
+Colombia,Standard,300,600,70
+Colombia,Standard,320,50,35
+Colombia,Standard,300,250,35
+Amazon,Standard,828,300,200
+Amazon,Standard,828,250,200
+Amazon,Standard,640,100,200
+Amazon,Standard,600,500,200
+Amazon,Standard,500,500,200
+Amazon,Standard,672,560,200
+Amazon,Standard,640,960,200
+Amazon,Standard,600,1200,200
+Amazon,Standard,720,100,200
+Amazon,Standard,640,100,200
+Amazon,Standard,600,500,200
+Amazon,Standard,640,200,200
+Zepto,Standard,1440,1440,200
+Zepto,Standard,888,854,200
+Zepto,Standard,984,558,200
+Zepto,Standard,1168,1460,200
+Zepto,Standard,912,570,200
+Zepto,Standard,459,612,200
+Zepto,Standard,984,559,200
+InShorts,Standard,1080,2345,200
+Vertoz,Standard,728,90,200
+Vertoz,Standard,160,600,200
+Vertoz,Standard,300,600,200
+Vertoz,Standard,468,60,200
+Vertoz,Standard,970,250,200
+Vertoz,Standard,300,1050,200
+Vertoz,Standard,250,250,200
+Vertoz,Standard,120,600,200
+Vertoz,Standard,970,90,200
+Vertoz,Standard,320,480,200
+Vertoz,Standard,300,250,200
+Vertoz,Native,320,100,200
+Vertoz,Standard,320,140,200
+Vertoz,Native,360,56,200
+Vertoz,Native,384,60,200
+Vertoz,Standard,300,250,200
+Vertoz,Standard,336,280,200
+Vertoz,Standard,640,480,200
+Vertoz,Native,300,150,200
+Vertoz,Standard,800,450,200
+"Native Cereone
+Yahoo One Native",Native,1200,627,200
+"Native Cereone
+Yahoo One Native",Native,627,627,200
+"Native Cereone
+Yahoo One Native",Native,1200,800,200
+"Native Cereone
+Yahoo One Native",Native,1000,600,200
+"Native Cereone
+Yahoo One Native",Native,600,400,200
+Housing,Standard,1200,1500,200
+RCS,Standard,1440,480,200
