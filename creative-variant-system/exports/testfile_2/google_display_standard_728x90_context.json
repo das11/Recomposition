@@ -17,11 +17,50 @@
   "price_visible": false,
   "legal_visible": false,
   "divider_visible": false,
-  "flex_direction": "row",
-  "hero_panel_width_pct": 60,
-  "hero_panel_height_pct": 100,
-  "info_panel_width_pct": 40,
-  "info_panel_height_pct": 100,
   "hero_bg_size": "cover",
-  "overrides_css": ""
+  "layout": {
+    "hero_image": {
+      "x": 0,
+      "y": 0,
+      "w": 436,
+      "h": 90
+    },
+    "logo": {
+      "x": 582,
+      "y": 4,
+      "w": 109,
+      "h": 13
+    },
+    "headline": {
+      "x": 473,
+      "y": 22,
+      "w": 218,
+      "h": "auto"
+    },
+    "sub_headline": {
+      "x": 473,
+      "y": 45,
+      "w": 218,
+      "h": "auto"
+    },
+    "price": {
+      "x": 473,
+      "y": 58,
+      "w": 218,
+      "h": "auto"
+    },
+    "cta": {
+      "x": 473,
+      "y": 72,
+      "w": 145,
+      "h": "auto"
+    },
+    "legal": {
+      "x": 655,
+      "y": 81,
+      "w": 58,
+      "h": 4
+    }
+  },
+  "overrides_css": ".hero-panel { position: absolute !important; left: 0px !important; top: 0px !important; width: 436px !important; height: 90px !important; }\n.logo-container { position: absolute !important; left: 582px !important; top: 4px !important; width: 109px !important; height: 13px !important; }\n.headline { position: absolute !important; left: 473px !important; top: 22px !important; width: 218px !important; }\n.sub-headline { position: absolute !important; left: 473px !important; top: 45px !important; width: 218px !important; }\n.price-block { position: absolute !important; left: 473px !important; top: 58px !important; width: 218px !important; }\n.cta { position: absolute !important; left: 473px !important; top: 72px !important; width: 145px !important; }\n.legal-container { position: absolute !important; left: 655px !important; top: 81px !important; width: 58px !important; height: 4px !important; }"
 }

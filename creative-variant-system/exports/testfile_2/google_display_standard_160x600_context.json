@@ -17,11 +17,54 @@
   "price_visible": true,
   "legal_visible": false,
   "divider_visible": true,
-  "flex_direction": "column",
-  "hero_panel_width_pct": 100,
-  "hero_panel_height_pct": 40,
-  "info_panel_width_pct": 100,
-  "info_panel_height_pct": 60,
   "hero_bg_size": "cover",
-  "overrides_css": ""
+  "layout": {
+    "hero_image": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 240
+    },
+    "logo": {
+      "x": 82,
+      "y": 4,
+      "w": "72px",
+      "h": "34px"
+    },
+    "headline": {
+      "x": 8,
+      "y": 266,
+      "w": "144px",
+      "h": "66px",
+      "fontSize": 14
+    },
+    "sub_headline": {
+      "x": 8,
+      "y": 348,
+      "w": 128,
+      "h": "auto",
+      "fontSize": 10
+    },
+    "price": {
+      "x": 9,
+      "y": 401,
+      "w": "123px",
+      "h": "146px",
+      "fontSize": 12
+    },
+    "cta": {
+      "x": 33,
+      "y": 537,
+      "w": "86px",
+      "h": "42px",
+      "fontSize": 10
+    },
+    "legal": {
+      "x": 16,
+      "y": 570,
+      "w": 128,
+      "h": 30
+    }
+  },
+  "overrides_css": ".hero-panel { position: absolute !important; left: 0px !important; top: 0px !important; width: 160px !important; height: 240px !important; }\n.logo-container { position: absolute !important; left: 82px !important; top: 4px !important; width: 72px !important; height: 34px !important; }\n.headline { position: absolute !important; left: 8px !important; top: 266px !important; width: 144px !important; height: 66px !important; font-size: 14px !important; }\n.sub-headline { position: absolute !important; left: 8px !important; top: 348px !important; width: 128px !important; font-size: 10px !important; }\n.price-block { position: absolute !important; left: 9px !important; top: 401px !important; width: 123px !important; height: 146px !important; font-size: 12px !important; }\n.cta { position: absolute !important; left: 33px !important; top: 537px !important; width: 86px !important; height: 42px !important; font-size: 10px !important; }\n.legal-container { position: absolute !important; left: 16px !important; top: 570px !important; width: 128px !important; height: 30px !important; }"
 }

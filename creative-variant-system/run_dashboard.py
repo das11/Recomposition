@@ -31,10 +31,11 @@ def main():
     
     # We use uvicorn to run the api module
     backend_proc = subprocess.Popen(
-        ["uv", "run", "uvicorn", "dashboard.api.manifest_api:app", "--port", "8000"],
+        ["uv", "run", "uvicorn", "dashboard.api.manifest_api:app", "--port", "8000", "--reload"],
         env=env,
         stdout=sys.stdout,
-        stderr=sys.stderr
+        stderr=sys.stderr,
+        start_new_session=True
     )
 
     print("\n2. Starting Next.js UI Frontend (Port 3000)...")
@@ -43,7 +44,8 @@ def main():
         ["npm", "run", "dev"],
         cwd=ui_dir,
         stdout=sys.stdout,
-        stderr=sys.stderr
+        stderr=sys.stderr,
+        start_new_session=True
     )
     
     print("\n=======================================================")
@@ -54,10 +56,14 @@ def main():
     
     def signal_handler(sig, frame):
         print("\nShutting down servers...")
-        backend_proc.terminate()
-        ui_proc.terminate()
-        backend_proc.wait()
-        ui_proc.wait()
+        try:
+            os.killpg(os.getpgid(backend_proc.pid), signal.SIGTERM)
+        except Exception:
+            pass
+        try:
+            os.killpg(os.getpgid(ui_proc.pid), signal.SIGTERM)
+        except Exception:
+            pass
         sys.exit(0)
         
     signal.signal(signal.SIGINT, signal_handler)

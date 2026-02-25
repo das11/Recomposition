@@ -62,60 +62,117 @@ class Composer:
             "divider_visible": height > 400
         }
         
-        # Setup defaults to prevent jinja template errors
-        context["flex_direction"] = "row"
-        context["hero_panel_width_pct"] = 100
-        context["hero_panel_height_pct"] = 100
-        context["info_panel_width_pct"] = 100
-        context["info_panel_height_pct"] = 100
-        
-        # Example specific archetype logic
+        # Define Absolute Positional Grid (Fractional based on canvas size)
+        layout_fractions = {
+            "hero_image": {"x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0},
+            "logo": {"x": 0.8, "y": 0.05, "w": 0.15, "h": 0.15},
+            "headline": {"x": 0.1, "y": 0.1, "w": 0.8, "h": "auto"},
+            "sub_headline": {"x": 0.1, "y": 0.35, "w": 0.8, "h": "auto"},
+            "price": {"x": 0.1, "y": 0.5, "w": 0.8, "h": "auto"},
+            "cta": {"x": 0.1, "y": 0.65, "w": 0.3, "h": "auto"},
+            "legal": {"x": 0.8, "y": 0.9, "w": 0.15, "h": 0.05},
+        }
+
         if archetype_name == "leaderboard":
-            context["flex_direction"] = "row"
-            context["hero_panel_width_pct"] = 60
-            context["info_panel_width_pct"] = 40
-            # If the image is structural/vector, 'contain' often works better than 'cover'
-            # We can use a heuristic: if width > height significantly, it might be a banner bg
+            layout_fractions = {
+                "hero_image": {"x": 0.0, "y": 0.0, "w": 0.6, "h": 1.0},
+                "logo": {"x": 0.8, "y": 0.05, "w": 0.15, "h": 0.15},
+                "headline": {"x": 0.65, "y": 0.25, "w": 0.3, "h": "auto"},
+                "sub_headline": {"x": 0.65, "y": 0.5, "w": 0.3, "h": "auto"},
+                "price": {"x": 0.65, "y": 0.65, "w": 0.3, "h": "auto"},
+                "cta": {"x": 0.65, "y": 0.8, "w": 0.2, "h": "auto"},
+                "legal": {"x": 0.9, "y": 0.9, "w": 0.08, "h": 0.05},
+            }
             context["hero_bg_size"] = "contain" if comps.get("hero_image", {}).get("intrinsic_width", 0) > comps.get("hero_image", {}).get("intrinsic_height", 0) * 2 else "cover"
             
         elif archetype_name == "square":
-            context["flex_direction"] = "column"
-            context["hero_panel_height_pct"] = 50
-            context["info_panel_height_pct"] = 50
+            layout_fractions = {
+                "hero_image": {"x": 0.0, "y": 0.0, "w": 1.0, "h": 0.5},
+                "logo": {"x": 0.8, "y": 0.55, "w": 0.15, "h": 0.1},
+                "headline": {"x": 0.05, "y": 0.55, "w": 0.7, "h": "auto"},
+                "sub_headline": {"x": 0.05, "y": 0.75, "w": 0.9, "h": "auto"},
+                "price": {"x": 0.05, "y": 0.82, "w": 0.9, "h": "auto"},
+                "cta": {"x": 0.05, "y": 0.89, "w": 0.3, "h": "auto"},
+                "legal": {"x": 0.85, "y": 0.95, "w": 0.1, "h": 0.05},
+            }
             context["hero_bg_size"] = "contain"
             
         elif archetype_name == "skyscraper":
-            context["flex_direction"] = "column"
-            context["hero_panel_height_pct"] = 40
-            context["info_panel_height_pct"] = 60
+            layout_fractions = {
+                "hero_image": {"x": 0.0, "y": 0.0, "w": 1.0, "h": 0.4},
+                "logo": {"x": 0.1, "y": 0.45, "w": 0.8, "h": 0.1},
+                "headline": {"x": 0.1, "y": 0.55, "w": 0.8, "h": "auto"},
+                "sub_headline": {"x": 0.1, "y": 0.7, "w": 0.8, "h": "auto"},
+                "price": {"x": 0.1, "y": 0.75, "w": 0.8, "h": "auto"},
+                "cta": {"x": 0.1, "y": 0.85, "w": 0.8, "h": "auto"},
+                "legal": {"x": 0.1, "y": 0.95, "w": 0.8, "h": 0.05},
+            }
             context["hero_bg_size"] = "contain" if comps.get("hero_image", {}).get("intrinsic_height", 0) > comps.get("hero_image", {}).get("intrinsic_width", 0) * 2 else "cover"
-            
-        # Parse interactive layout editor overrides into standard CSS injectables
-        css = []
+
+        # Apply structured positions
+        layout = {}
+        for slot, fracs in layout_fractions.items():
+            layout[slot] = {
+                "x": int(fracs["x"] * width),
+                "y": int(fracs["y"] * height),
+                "w": int(fracs["w"] * width),
+                "h": int(fracs["h"] * height) if isinstance(fracs["h"], float) else fracs["h"]
+            }
+
+        # Apply user overrides directly into the layout block
         if overrides:
             for slot, style in overrides.items():
-                # Map react-rnd slot names to CSS classes or IDs used in templates
-                selector = f".{slot.replace('_', '-')}" if slot != "hero_image" else ".hero-panel"
-                if slot == "logo":
-                    selector = ".logo-row img"
-                elif slot == "price":
-                    selector = ".price-block"
+                if style.get("hidden"):
+                    # Wipe the content so Jinja omits the DOM block completely
+                    if slot == "hero_image": context["hero_image_path"] = ""
+                    elif slot == "logo": context["logo_path"] = ""
+                    elif slot == "legal": context["legal_visible"] = False
+                    elif slot == "headline": context["headline_text"] = ""
+                    elif slot == "sub_headline": context["sub_headline_visible"] = False
+                    elif slot == "price": context["price_visible"] = False
+                    elif slot == "cta": context["cta_text"] = ""
+                    
+                if slot in layout:
+                    if "x" in style: layout[slot]["x"] = int(style["x"])
+                    if "y" in style: layout[slot]["y"] = int(style["y"])
+                    # Dimension can be strings (e.g., '120px') from React Rnd
+                    if "width" in style: layout[slot]["w"] = style["width"]
+                    if "height" in style: layout[slot]["h"] = style["height"]
+                    if "fontSize" in style: layout[slot]["fontSize"] = int(style["fontSize"])
+
+        context["layout"] = layout
+
+        # Generate CSS positional overrides for Jinja
+        css = []
+        for slot, dims in layout.items():
+            selector = f".{slot.replace('_', '-')}" if slot != "hero_image" else ".hero-panel"
+            if slot == "logo":
+                selector = ".logo-container"
+            elif slot == "legal":
+                selector = ".legal-container"
+            elif slot == "price":
+                selector = ".price-block"
+            
+            rules = [
+                "position: absolute !important;",
+                f"left: {dims['x']}px !important;",
+                f"top: {dims['y']}px !important;"
+            ]
+            
+            
+            w = dims['w']
+            h = dims['h']
+            rules.append(f"width: {w if isinstance(w, str) else f'{w}px'} !important;")
+            
+            if h != "auto":
+                rules.append(f"height: {h if isinstance(h, str) else f'{h}px'} !important;")
                 
-                rules = []
-                if "x" in style or "y" in style:
-                    x = style.get("x", 0)
-                    y = style.get("y", 0)
-                    rules.append(f"transform: translate({x}px, {y}px) !important;")
-                    
-                if "width" in style:
-                    # RND returns px or % strings
-                    rules.append(f"width: {style['width']} !important;")
-                if "height" in style:
-                    rules.append(f"height: {style['height']} !important;")
-                    
-                if rules:
-                    css.append(f"{selector} {{ {' '.join(rules)} }}")
-                    
+            # Direct font size overwrite
+            if "fontSize" in dims:
+                rules.append(f"font-size: {dims['fontSize']}px !important;")
+                
+            css.append(f"{selector} {{ {' '.join(rules)} }}")
+            
         context["overrides_css"] = "\n".join(css)
             
         return context

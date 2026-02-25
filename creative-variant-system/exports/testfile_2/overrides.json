@@ -1,0 +1,48 @@
+{
+  "google_display_standard_970x90": {
+    "headline": {
+      "x": 620,
+      "y": 5
+    },
+    "cta": {
+      "x": 621,
+      "y": 55,
+      "width": "138px",
+      "height": "25px"
+    }
+  },
+  "google_display_standard_160x600": {
+    "headline": {
+      "x": 8,
+      "y": 266,
+      "width": "144px",
+      "height": "66px",
+      "fontSize": 14
+    },
+    "price": {
+      "x": 9,
+      "y": 401,
+      "width": "123px",
+      "height": "146px",
+      "fontSize": 12
+    },
+    "logo": {
+      "x": 82,
+      "y": 4,
+      "width": "72px",
+      "height": "34px"
+    },
+    "sub_headline": {
+      "x": 8,
+      "y": 348,
+      "fontSize": 10
+    },
+    "cta": {
+      "x": 33,
+      "y": 537.9999694824219,
+      "width": "86px",
+      "height": "42px",
+      "fontSize": 10
+    }
+  }
+}

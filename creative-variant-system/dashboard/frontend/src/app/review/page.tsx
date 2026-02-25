@@ -54,7 +54,10 @@ export default function ReviewDashboard() {
         return (
             <main className="min-h-screen bg-neutral-950 text-neutral-100 p-8 font-sans">
                 <div className="mb-6">
-                    <button onClick={() => setActiveEditorVariant(null)} className="text-sm text-neutral-400 hover:text-white transition-colors flex items-center gap-2 w-fit">
+                    <button onClick={() => {
+                        setActiveEditorVariant(null);
+                        fetchVariants(); // Refetch to show the newly generated PNG
+                    }} className="text-sm text-neutral-400 hover:text-white transition-colors flex items-center gap-2 w-fit">
                         ← Back to Review Grid
                     </button>
                 </div>
@@ -135,11 +138,11 @@ function VariantCard({ variant, onSubmit, onLaunchEditor }: { variant: any, onSu
 
             {/* Target Asset Render */}
             <div className="bg-neutral-950 p-4 flex items-center justify-center h-48 border-b border-neutral-800/50 relative group">
-                <a href={`http://localhost:8000${currentImageUrl}`} target="_blank" rel="noreferrer" className="absolute inset-0 z-10 hidden group-hover:flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
+                <a href={`http://localhost:8000${currentImageUrl}?t=${Date.now()}`} target="_blank" rel="noreferrer" className="absolute inset-0 z-10 hidden group-hover:flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
                     <ExternalLink className="w-6 h-6 text-white" />
                 </a>
                 <img
-                    src={`http://localhost:8000${currentImageUrl}`}
+                    src={`http://localhost:8000${currentImageUrl}?t=${Date.now()}`}
                     alt={variant.id}
                     className="max-w-full max-h-full object-contain pointer-events-none drop-shadow-lg"
                 />

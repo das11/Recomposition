@@ -29,10 +29,18 @@ class Renderer:
             
             # Load local HTML file
             file_url = f"file://{html_path.absolute()}"
-            await page.goto(file_url)
+            print(f"      -> Navigating to {file_url}")
+            try:
+                await page.goto(file_url, timeout=5000)
+                print(f"      -> Navigation complete!")
+            except Exception as e:
+                print(f"      -> Navigation timed out or failed: {e}")
             
             # Wait for any potential webfonts or images to load fully
-            await page.wait_for_load_state("networkidle")
+            try:
+                await page.wait_for_load_state("networkidle", timeout=1500)
+            except Exception:
+                pass
 
             # Capture exactly the bounding box width/height
             await page.screenshot(
