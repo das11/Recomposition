@@ -14,6 +14,7 @@ class RawLayer:
     text_content: Optional[str] = None
     font_name: Optional[str] = None
     font_size: Optional[float] = None
+    font_color: Optional[str] = None
     export_path: str = ""
 
 class AIParser:
@@ -44,15 +45,26 @@ class AIParser:
         
         for img_idx, img_info in enumerate(image_list):
             xref = img_info[0]
-            base_image = doc.extract_image(xref)
-            image_bytes = base_image["image"]
-            image_ext = base_image["ext"]
+            smask = img_info[1]
             
-            # Save the image
+            pix = fitz.Pixmap(doc, xref)
+            
+            # Ensure RGB colorspace before applying alpha mask or saving
+            if pix.colorspace and not pix.colorspace.name in (fitz.csRGB.name, fitz.csGRAY.name):
+                pix = fitz.Pixmap(fitz.csRGB, pix)
+                
+            if smask > 0:
+                mask = fitz.Pixmap(doc, smask)
+                try:
+                    pix = fitz.Pixmap(pix, mask)
+                except Exception:
+                    pass
+            
+            # Save the image as PNG always to preserve alpha
             layer_id = f"layer_img_{img_idx:03d}"
-            export_path = output_dir / f"{layer_id}.{image_ext}"
-            with open(export_path, "wb") as f:
-                f.write(image_bytes)
+            export_path = output_dir / f"{layer_id}.png"
+            pix.save(str(export_path))
+            pix = None # free memory
 
             # Get image bounding box
             # Note: PyMuPDF's page.get_image_bbox(img_name) gives us the rect on the page
@@ -84,12 +96,14 @@ class AIParser:
             block_text = ""
             font_names = []
             font_sizes = []
+            font_colors = []
             
             for line in block.get("lines", []):
                 for span in line.get("spans", []):
                     block_text += span["text"] + " "
                     font_names.append(span["font"])
                     font_sizes.append(span["size"])
+                    font_colors.append(span.get("color", 0))
 
             block_text = block_text.strip()
             if not block_text:
@@ -98,6 +112,8 @@ class AIParser:
             # Determine dominant font and size
             dominant_font = max(set(font_names), key=font_names.count) if font_names else None
             dominant_size = max(set(font_sizes), key=font_sizes.count) if font_sizes else None
+            dominant_color_int = max(set(font_colors), key=font_colors.count) if font_colors else 0
+            dominant_color = f"#{dominant_color_int:06x}"
             
             bbox = block["bbox"] # (x0, y0, x1, y1)
             bounds = {
@@ -115,7 +131,8 @@ class AIParser:
                 bounds=bounds,
                 text_content=block_text,
                 font_name=dominant_font,
-                font_size=dominant_size
+                font_size=dominant_size,
+                font_color=dominant_color
             ))
             text_idx += 1
 

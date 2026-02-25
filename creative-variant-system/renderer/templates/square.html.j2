@@ -12,13 +12,18 @@
     display: flex;
     flex-direction: {{ flex_direction | default('row') }};
     background-color: #ffffff;
+    {% if bg_color_path %}
+    background-image: url('{{ bg_color_path }}');
+    background-size: cover;
+    background-position: center;
+    {% endif %}
   }
   .hero-panel {
     position: relative;
     width: {{ hero_panel_width_pct | default('100') }}%;
     height: {{ hero_panel_height_pct | default('100') }}%;
     overflow: hidden;
-    background-color: #f1f5f9; /* Fallback */
+    background-color: transparent;
     {% if hero_image_path %}
     background-image: url('{{ hero_image_path }}');
     background-size: {{ hero_bg_size | default('cover') }};
@@ -33,10 +38,7 @@
     flex-direction: column;
     padding: 0;
     overflow: hidden;
-    /* Optional: if there's a background element assigned it overrides this */
-    background-image: {% if bg_color_path %}url('{{ bg_color_path }}'){% else %}none{% endif %};
-    background-size: cover;
-    background-position: center;
+    background-color: transparent;
   }
   .logo-row {
     display: flex;
@@ -68,7 +70,7 @@
     font-family: Georgia, serif;
     font-size: {% if canvas_height > 300 %}24px{% else %}18px{% endif %};
     font-weight: bold;
-    color: #1a1a1a;
+    color: {{ headline_color | default('#1a1a1a') }};
     line-height: 1.2;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -78,7 +80,7 @@
   .sub-headline {
     font-family: Arial, sans-serif;
     font-size: 14px;
-    color: #444;
+    color: {{ sub_headline_color | default('#444') }};
   }
   .divider {
     width: 40px;
@@ -90,7 +92,7 @@
     font-family: Arial, sans-serif;
     font-size: 16px;
     font-weight: bold;
-    color: #1a1a1a;
+    color: {{ price_color | default('#1a1a1a') }};
     line-height: 1.4;
   }
   .cta {
@@ -128,6 +130,9 @@
   {% if bg_color_path %}
   .info-panel::after { content: "Slot: bg_color"; position: absolute; bottom:0; left:0; background: #64748b; color: white; font-size:10px; padding:2px; z-index:99; white-space:nowrap; }
   {% endif %}
+  {% endif %}
+  {% if overrides_css %}
+  {{ overrides_css }}
   {% endif %}
 </style>
 </head>

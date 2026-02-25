@@ -71,15 +71,21 @@ def unlock_manifest(creative_id: str):
     store.unlock(creative_id)
     return {"status": "unlocked"}
 
-# --- PHASE 7: VARIANT REVIEW ROUTES ---
+# --- PHASE 7 & 8: VARIANT REVIEW AND OVERRIDES ROUTES ---
 from fastapi.staticfiles import StaticFiles
 from dashboard.api.feedback_store import FeedbackStore, VariantFeedback
+from dashboard.api.overrides_store import OverridesStore
+import json
 
-exports_path = os.environ.get("EXPORTS_PATH", "./exports")
-feedback_store = FeedbackStore(exports_path=exports_path)
+exports_path = os.getenv("EXPORTS_PATH", "./exports")
+workspace_path = os.getenv("WORKSPACE_PATH", "./workspace")
 
-# Serve the static built images from the exports directory so the UI can display them
+# Mount directories for static file serving
 app.mount("/api/exports", StaticFiles(directory=exports_path), name="exports")
+app.mount("/api/workspace", StaticFiles(directory=workspace_path), name="workspace")
+
+feedback_store = FeedbackStore(exports_path)
+overrides_store = OverridesStore(exports_path)
 
 @app.get("/api/variants/{creative_id}")
 def list_variants(creative_id: str):
@@ -127,3 +133,34 @@ def submit_feedback(creative_id: str, variant_id: str, feedback: VariantFeedback
     if not success:
         raise HTTPException(status_code=500, detail="Failed to save feedback")
     return {"status": "success"}
+
+@app.get("/api/variants/{creative_id}/{variant_id}/context")
+def get_variant_context(creative_id: str, variant_id: str):
+    """Fetch the raw layout context for the Live Editor"""
+    context_file = Path(exports_path) / creative_id / f"{variant_id}_context.json"
+    if not context_file.exists():
+        raise HTTPException(status_code=404, detail="Context file not found")
+        
+    with open(context_file, "r") as f:
+        base_context = json.load(f)
+        
+    # Replace absolute file:// paths with relative API paths so the browser can load them
+    workspace_abs = os.path.abspath(workspace_path)
+    for key, val in base_context.items():
+        if isinstance(val, str) and val.startswith("file://"):
+            # Turn file:///absolute/path/workspace/testfile/layers/img.png
+            # into /api/workspace/testfile/layers/img.png
+            rel_path = val.replace(f"file://{workspace_abs}", "/api/workspace")
+            base_context[key] = rel_path
+
+    overrides = overrides_store.get_variant(creative_id, variant_id)
+    return {
+        "context": base_context,
+        "overrides": overrides
+    }
+
+@app.post("/api/variants/{creative_id}/{variant_id}/overrides")
+def save_variant_overrides(creative_id: str, variant_id: str, payload: dict):
+    """Save manual drag/drop annotations back to standard store"""
+    overrides_store.update_variant(creative_id, variant_id, payload.get("overrides", {}))
+    return {"status": "saved"}

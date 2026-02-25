@@ -13,6 +13,7 @@ class ManifestComponent(BaseModel):
     text_content: Optional[str] = None
     font_name: Optional[str] = None
     font_size: Optional[float] = None
+    font_color: Optional[str] = None
     export_path: str
     
     # Intrinsic geometric dimensions for the crop calculations later

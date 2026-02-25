@@ -53,6 +53,7 @@ def main():
             text_content=layer_meta.get("text_content"),
             font_name=layer_meta.get("font_name"),
             font_size=layer_meta.get("font_size"),
+            font_color=layer_meta.get("font_color"),
             export_path=layer_meta.get("export_path", ""),
             intrinsic_width=int(layer_meta.get("bounds", {}).get("width", 0)),
             intrinsic_height=int(layer_meta.get("bounds", {}).get("height", 0))

@@ -41,14 +41,21 @@ def main():
     try:
         composer = Composer(workspace_path=str(workspace_path))
         
+        # Load any manual Layout Live Editor overrides
+        from dashboard.api.overrides_store import OverridesStore
+        overrides_store = OverridesStore()
+        
         contexts = {}
         for var in variants:
+            var_overrides = overrides_store.get_variant(creative_id, var["id"])
+            
             ctx = composer.compose(
                 creative_id=creative_id,
                 variant_id=var["id"],
                 width=var["w"],
                 height=var["h"],
-                archetype_name=var["archetype"]
+                archetype_name=var["archetype"],
+                overrides=var_overrides
             )
             contexts[var["id"]] = ctx
             print(f"   [+] Mapped component layout for {var['id']} ({var['w']}x{var['h']})")
@@ -67,10 +74,17 @@ def main():
         
         # Output directory for the final assets
         export_dir = Path("./exports") / creative_id
+        export_dir.mkdir(parents=True, exist_ok=True)
         
         for var in variants:
             context = contexts[var["id"]]
             print(f"   [ ] Rendering template '{var['archetype']}' for {var['id']}...")
+            
+            # Save raw context for the Phase 8 Live Editor
+            context_out = export_dir / f"{var['id']}_context.json"
+            with open(context_out, 'w') as f:
+                import json
+                json.dump(context, f, indent=2)
             
             output_png = renderer.render_variant(
                 template_name=var["archetype"],

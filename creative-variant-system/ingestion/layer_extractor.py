@@ -14,6 +14,7 @@ class EnrichedLayer:
     text_content: Optional[str]
     font_name: Optional[str]
     font_size: Optional[float]
+    font_color: Optional[str]
     text_char_count: Optional[int]
     text_line_count: Optional[int]
     contains_currency: bool = False
@@ -68,6 +69,7 @@ class LayerExtractor:
             text_content=text or None,
             font_name=layer.font_name,
             font_size=layer.font_size,
+            font_color=layer.font_color,
             text_char_count=len(text) if text else None,
             text_line_count=text.count("\n") + 1 if text else None,
             contains_currency=bool(re.search("|".join(CURRENCY_PATTERNS), text_lower)),

@@ -1,0 +1,119 @@
+{
+  "source_file": "testfile_2.ai",
+  "artboard_width": 1200.0,
+  "artboard_height": 630.0,
+  "layers": [
+    {
+      "id": "layer_img_000",
+      "name": "Image_0",
+      "layer_type": "image",
+      "bounds": {
+        "x": 0.0,
+        "y": -1.0,
+        "width": 1200.0,
+        "height": 630.0
+      },
+      "text_content": null,
+      "font_name": null,
+      "font_size": null,
+      "font_color": null,
+      "export_path": "workspace/testfile_2/layers/layer_img_000.png"
+    },
+    {
+      "id": "layer_img_001",
+      "name": "Image_1",
+      "layer_type": "image",
+      "bounds": {
+        "x": 45.88016891479492,
+        "y": 0.00018310546875,
+        "width": 131.7699317932129,
+        "height": 192.42697143554688
+      },
+      "text_content": null,
+      "font_name": null,
+      "font_size": null,
+      "font_color": null,
+      "export_path": "workspace/testfile_2/layers/layer_img_001.png"
+    },
+    {
+      "id": "layer_img_002",
+      "name": "Image_2",
+      "layer_type": "image",
+      "bounds": {
+        "x": 66.63504028320312,
+        "y": 63.32763671875,
+        "width": 588.1853942871094,
+        "height": 527.2510375976562
+      },
+      "text_content": null,
+      "font_name": null,
+      "font_size": null,
+      "font_color": null,
+      "export_path": "workspace/testfile_2/layers/layer_img_002.png"
+    },
+    {
+      "id": "layer_text_000",
+      "name": "Text_0",
+      "layer_type": "text",
+      "bounds": {
+        "x": 690.7686157226562,
+        "y": 489.3983154296875,
+        "width": 314.783935546875,
+        "height": 38.4639892578125
+      },
+      "text_content": "www.as01selfdrive.com",
+      "font_name": "MyriadPro-Regular",
+      "font_size": 32.0,
+      "font_color": "#ffffff",
+      "export_path": ""
+    },
+    {
+      "id": "layer_text_001",
+      "name": "Text_1",
+      "layer_type": "text",
+      "bounds": {
+        "x": 691.3427734375,
+        "y": 311.9466857910156,
+        "width": 474.583740234375,
+        "height": 42.904296875
+      },
+      "text_content": "Join us this Holi for a Mindblasting Colors Carnival with Food,  Beverages, Rain dance and much more.",
+      "font_name": "MyriadPro-Regular",
+      "font_size": 18.229516983032227,
+      "font_color": "#ffffff",
+      "export_path": ""
+    },
+    {
+      "id": "layer_text_002",
+      "name": "Text_2",
+      "layer_type": "text",
+      "bounds": {
+        "x": 682.6483764648438,
+        "y": 82.49296569824219,
+        "width": 438.92205810546875,
+        "height": 218.72645568847656
+      },
+      "text_content": "We Present to You COLOR  CARNIVAL 2.0",
+      "font_name": "MicrosoftTaiLe",
+      "font_size": 71.0,
+      "font_color": "#ff0081",
+      "export_path": ""
+    },
+    {
+      "id": "layer_text_003",
+      "name": "Text_3",
+      "layer_type": "text",
+      "bounds": {
+        "x": 692.7567749023438,
+        "y": 369.82061767578125,
+        "width": 275.02197265625,
+        "height": 99.11679077148438
+      },
+      "text_content": "3-4 March 2026,  Froim 10 Am Onwards Location: AS01 YARD",
+      "font_name": "MicrosoftTaiLe",
+      "font_size": 27.0,
+      "font_color": "#ffed00",
+      "export_path": ""
+    }
+  ]
+}

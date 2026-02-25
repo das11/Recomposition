@@ -8,7 +8,7 @@ export default function Home() {
   const [manifest, setManifest] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const creativeId = "testfile"; // Hardcoded for this demo phase
+  const creativeId = "testfile_2"; // Hardcoded for this demo phase
 
   useEffect(() => {
     fetchManifest();
@@ -146,8 +146,22 @@ export default function Home() {
               <div key={comp.layer_id} className={`group flex items-center justify-between p-4 rounded-xl border transition-colors ${getStatusColor(comp.status)} ${manifest.status === 'locked' ? 'opacity-70 pointer-events-none' : 'hover:border-neutral-700 bg-neutral-900/50 border-neutral-800'}`}>
 
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-neutral-950 flex items-center justify-center border border-neutral-800">
-                    {comp.layer_id.includes("img") ? <ImageIcon className="w-5 h-5 text-neutral-600" /> : <span className="font-serif text-xl font-bold text-neutral-600">T</span>}
+                  <div className="w-12 h-12 rounded-lg bg-neutral-950 flex items-center justify-center border border-neutral-800 relative z-10 group/thumb overflow-visible">
+                    {comp.layer_id.includes("img") ? (
+                      comp.export_path ? (
+                        <>
+                          <img src={`http://localhost:8000/api/${comp.export_path}`} alt={comp.layer_name} className="w-full h-full object-contain p-1" />
+                          {/* Hover Preview Box */}
+                          <div className="absolute left-14 top-1/2 -translate-y-1/2 z-50 hidden group-hover/thumb:flex items-center justify-center bg-neutral-900 border border-neutral-700 rounded-xl shadow-2xl p-2 w-[240px] h-[240px] pointer-events-none">
+                            <img src={`http://localhost:8000/api/${comp.export_path}`} alt={comp.layer_name} className="max-w-full max-h-full object-contain bg-white/5 rounded-lg" />
+                          </div>
+                        </>
+                      ) : (
+                        <ImageIcon className="w-5 h-5 text-neutral-600" />
+                      )
+                    ) : (
+                      <span className="font-serif text-xl font-bold text-neutral-600">T</span>
+                    )}
                   </div>
                   <div>
                     <h3 className="font-medium text-white">{comp.layer_name}</h3>

@@ -7,7 +7,8 @@ export default function ReviewDashboard() {
     const [variants, setVariants] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const creativeId = "testfile"; // Hardcoded for this demo phase
+    const [activeEditorVariant, setActiveEditorVariant] = useState<string | null>(null);
+    const creativeId = "testfile_2"; // Hardcoded for this demo phase
 
     useEffect(() => {
         fetchVariants();
@@ -34,7 +35,8 @@ export default function ReviewDashboard() {
                 body: JSON.stringify({ status, comment }),
             });
             if (res.ok) {
-                fetchVariants(); // Reload to get fresh state
+                // Update the variant in state directly to avoid refetching all
+                setVariants(prev => prev.map(v => v.id === variantId ? { ...v, status, comment } : v));
             }
         } catch (err) {
             console.error(err);
@@ -47,6 +49,19 @@ export default function ReviewDashboard() {
     const approvedCount = variants.filter(v => v.status === "approved").length;
     const rejectedCount = variants.filter(v => v.status === "rejected").length;
     const pendingCount = variants.length - approvedCount - rejectedCount;
+
+    if (activeEditorVariant) {
+        return (
+            <main className="min-h-screen bg-neutral-950 text-neutral-100 p-8 font-sans">
+                <div className="mb-6">
+                    <button onClick={() => setActiveEditorVariant(null)} className="text-sm text-neutral-400 hover:text-white transition-colors flex items-center gap-2 w-fit">
+                        ← Back to Review Grid
+                    </button>
+                </div>
+                <LiveVariantEditor creativeId={creativeId} variantId={activeEditorVariant} />
+            </main>
+        );
+    }
 
     return (
         <main className="min-h-screen bg-neutral-950 text-neutral-100 p-8 font-sans">
@@ -92,7 +107,7 @@ export default function ReviewDashboard() {
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {variants.map((v) => (
-                        <VariantCard key={v.id} variant={v} onSubmit={submitFeedback} />
+                        <VariantCard key={v.id} variant={v} onSubmit={submitFeedback} onLaunchEditor={(id) => setActiveEditorVariant(id)} />
                     ))}
                 </div>
             )}
@@ -100,7 +115,10 @@ export default function ReviewDashboard() {
     );
 }
 
-function VariantCard({ variant, onSubmit }: { variant: any, onSubmit: (id: string, s: string, c: string) => void }) {
+import LiveVariantEditor from "@/components/LiveVariantEditor";
+//... skipped imports, assuming ExternalLink is available above
+
+function VariantCard({ variant, onSubmit, onLaunchEditor }: { variant: any, onSubmit: (id: string, s: string, c: string) => void, onLaunchEditor: (v: string) => void }) {
     const [comment, setComment] = useState(variant.comment || "");
     const [showQA, setShowQA] = useState(false);
 
@@ -132,16 +150,24 @@ function VariantCard({ variant, onSubmit }: { variant: any, onSubmit: (id: strin
                 <div className="flex items-start justify-between">
                     <div>
                         <div className="text-xs text-neutral-500 mb-1">{variant.filename.split('.').pop()?.toUpperCase()}</div>
-                        <div className="text-sm font-medium text-white truncate max-w-[180px]" title={variant.id}>{variant.id}</div>
+                        <div className="text-sm font-medium text-white truncate max-w-[120px]" title={variant.id}>{variant.id}</div>
                     </div>
-                    {variant.qa_url && (
+                    <div className="flex flex-col gap-1 items-end">
                         <button
-                            onClick={() => setShowQA(!showQA)}
-                            className={`text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded transition-colors ${showQA ? 'bg-indigo-500 text-white' : 'bg-neutral-800 text-neutral-400 hover:text-white'}`}
+                            onClick={() => onLaunchEditor(variant.id)}
+                            className="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded transition-colors bg-indigo-500/20 text-indigo-400 hover:bg-indigo-500 hover:text-white border border-indigo-500/20"
                         >
-                            {showQA ? 'Hide QA' : 'QA Mode'}
+                            Live Editor
                         </button>
-                    )}
+                        {variant.qa_url && (
+                            <button
+                                onClick={() => setShowQA(!showQA)}
+                                className={`text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded transition-colors ${showQA ? 'bg-indigo-500 text-white' : 'bg-neutral-800 text-neutral-400 hover:text-white'}`}
+                            >
+                                {showQA ? 'Hide QA' : 'QA Mode'}
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 {/* Feedback Input */}
