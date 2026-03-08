@@ -3,8 +3,8 @@
   "source_file": "testfile_2.ai",
   "artboard_width": 1200,
   "artboard_height": 630,
-  "status": "draft",
-  "generated_at": "2026-02-25T09:13:06.449479Z",
+  "status": "locked",
+  "generated_at": "2026-02-26T09:32:26.360213Z",
   "components": [
     {
       "layer_id": "layer_img_000",
@@ -51,7 +51,7 @@
     {
       "layer_id": "layer_text_000",
       "layer_name": "Text_0",
-      "assigned_slot": "headline",
+      "assigned_slot": "cta",
       "confidence": 0.88,
       "status": "auto",
       "text_content": "www.as01selfdrive.com",
@@ -65,7 +65,7 @@
     {
       "layer_id": "layer_text_001",
       "layer_name": "Text_1",
-      "assigned_slot": "price_block",
+      "assigned_slot": "sub_headline",
       "confidence": 0.95,
       "status": "auto",
       "text_content": "Join us this Holi for a Mindblasting Colors Carnival with Food,  Beverages, Rain dance and much more.",
@@ -104,5 +104,6 @@
       "intrinsic_width": 275,
       "intrinsic_height": 99
     }
-  ]
+  ],
+  "confirmed_by": "Designer 1"
 }

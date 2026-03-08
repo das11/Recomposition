@@ -1,48 +1,32 @@
 {
-  "google_display_standard_970x90": {
-    "headline": {
-      "x": 620,
-      "y": 5
+  "facebook_leads_ads_standard_1080x1080": {
+    "hero_image": {
+      "width": "1101px",
+      "height": "705px",
+      "x": -372,
+      "y": 194
     },
-    "cta": {
-      "x": 621,
-      "y": 55,
-      "width": "138px",
-      "height": "25px"
-    }
-  },
-  "google_display_standard_160x600": {
     "headline": {
-      "x": 8,
-      "y": 266,
-      "width": "144px",
-      "height": "66px",
-      "fontSize": 14
-    },
-    "price": {
-      "x": 9,
-      "y": 401,
-      "width": "123px",
-      "height": "146px",
-      "fontSize": 12
+      "x": 539,
+      "y": 186,
+      "fontSize": 44,
+      "width": "530px",
+      "height": "127px"
     },
     "logo": {
-      "x": 82,
-      "y": 4,
-      "width": "72px",
-      "height": "34px"
+      "x": 909,
+      "y": 4
     },
     "sub_headline": {
-      "x": 8,
-      "y": 348,
-      "fontSize": 10
+      "x": 547,
+      "y": 310,
+      "fontSize": 24,
+      "width": "344px",
+      "height": "89px"
     },
     "cta": {
-      "x": 33,
-      "y": 537.9999694824219,
-      "width": "86px",
-      "height": "42px",
-      "fontSize": 10
+      "x": 722,
+      "y": 1018
     }
   }
 }

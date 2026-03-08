@@ -1,0 +1,66 @@
+{
+  "canvas_width": 1200,
+  "canvas_height": 628,
+  "headline_text": "We Present to You COLOR  CARNIVAL 2.0",
+  "headline_color": "#ff0081",
+  "sub_headline_text": "3-4 March 2026,  Froim 10 Am Onwards Location: AS01 YARD",
+  "sub_headline_color": "#ffed00",
+  "price_text": "",
+  "price_color": "#1a1a1a",
+  "cta_text": "www.as01selfdrive.com",
+  "logo_path": "file:///Users/interfacev2/KXM-BM/Prospects/Recomposition/creative-variant-system/workspace/testfile_2/layers/layer_img_001.png",
+  "hero_image_path": "file:///Users/interfacev2/KXM-BM/Prospects/Recomposition/creative-variant-system/workspace/testfile_2/layers/layer_img_002.png",
+  "bg_color_path": "file:///Users/interfacev2/KXM-BM/Prospects/Recomposition/creative-variant-system/workspace/testfile_2/layers/layer_img_000.png",
+  "legal_path": "",
+  "hero_anchor": "center center",
+  "sub_headline_visible": true,
+  "price_visible": false,
+  "legal_visible": false,
+  "divider_visible": true,
+  "hero_bg_size": "cover",
+  "layout": {
+    "hero_image": {
+      "x": 0,
+      "y": 0,
+      "w": 720,
+      "h": 628
+    },
+    "logo": {
+      "x": 960,
+      "y": 31,
+      "w": 180,
+      "h": 94
+    },
+    "headline": {
+      "x": 780,
+      "y": 157,
+      "w": 360,
+      "h": "auto"
+    },
+    "sub_headline": {
+      "x": 780,
+      "y": 314,
+      "w": 360,
+      "h": "auto"
+    },
+    "price": {
+      "x": 780,
+      "y": 408,
+      "w": 360,
+      "h": "auto"
+    },
+    "cta": {
+      "x": 780,
+      "y": 502,
+      "w": 240,
+      "h": "auto"
+    },
+    "legal": {
+      "x": 1080,
+      "y": 565,
+      "w": 96,
+      "h": 31
+    }
+  },
+  "overrides_css": ".hero-panel { position: absolute !important; left: 0px !important; top: 0px !important; width: 720px !important; height: 628px !important; }\n.logo-container { position: absolute !important; left: 960px !important; top: 31px !important; width: 180px !important; height: 94px !important; }\n.headline { position: absolute !important; left: 780px !important; top: 157px !important; width: 360px !important; }\n.sub-headline { position: absolute !important; left: 780px !important; top: 314px !important; width: 360px !important; }\n.price-block { position: absolute !important; left: 780px !important; top: 408px !important; width: 360px !important; }\n.cta { position: absolute !important; left: 780px !important; top: 502px !important; width: 240px !important; }\n.legal-container { position: absolute !important; left: 1080px !important; top: 565px !important; width: 96px !important; height: 31px !important; }"
+}
